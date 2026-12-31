@@ -450,6 +450,54 @@ footer .icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#23
 .finder-section{padding-top:0}#pillars{padding-top:56px}
 @media(max-width:720px){#pillars{padding-top:40px}:root{--section-y:48px}section[id],footer[id]{scroll-margin-top:84px}}
 </style>
+<style>
+/* ---- Declutter pass ----
+   Icon, name, one sentence and badge on display; full detail expands
+   on click (native <details>, keyboard/screen-reader accessible).
+   Pillar cards share name="pillars" so only one stays open at a time
+   where the browser supports exclusive accordions. */
+.cards{align-items:start}
+.card svg.art{height:148px;background:#fafafa}
+.card-body .pillar-summary{flex:none}
+details.more,details.pillar-more{border:0;border-radius:0;padding:0;margin:0;background:transparent}
+details.more>summary,details.pillar-more>summary{list-style:none;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--teal);color:var(--teal);background:#fff;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:.9rem;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+details.more>summary::-webkit-details-marker,details.pillar-more>summary::-webkit-details-marker{display:none}
+details.more>summary:hover,details.pillar-more>summary:hover{background:var(--teal);color:#fff;transform:translateY(-1px)}
+.more-icon{font-weight:800;line-height:1}
+.more-icon::before{content:"+"}
+details[open]>summary .more-icon::before{content:"\2013"}
+.label-close{display:none}
+details[open]>summary .label-open{display:none}
+details[open]>summary .label-close{display:inline}
+.more-body{padding-top:16px;display:grid;gap:14px}
+.more-body>p{color:var(--muted);font-size:.96rem}
+.more-body .card-foot{margin-top:2px}
+.pillar-more{margin-top:auto;padding-top:4px}
+/* Active pillars get filled expand buttons in brand colours */
+.cards .card:nth-child(2) .pillar-more>summary{background:var(--gold);border-color:var(--gold);color:#231a00}
+.cards .card:nth-child(2) .pillar-more>summary:hover{background:#e8930c;border-color:#e8930c;color:#231a00}
+.cards .card:nth-child(3) .pillar-more>summary{background:var(--brick);border-color:var(--brick);color:#fff}
+.cards .card:nth-child(3) .pillar-more>summary:hover{background:#7e2725;border-color:#7e2725;color:#fff}
+.cards .card:nth-child(4) .pillar-more>summary{border-color:var(--brick);color:var(--brick)}
+.cards .card:nth-child(4) .pillar-more>summary:hover{background:var(--brick);color:#fff}
+.cards .card:nth-child(5) .pillar-more>summary{border-color:var(--gold-ink);color:var(--gold-ink)}
+.cards .card:nth-child(5) .pillar-more>summary:hover{background:var(--gold);border-color:var(--gold);color:#231a00}
+.section-more{margin:4px 0 24px}
+.section-more .more-body .checks{margin:0}
+.section-more .more-body .steps-list{margin:0}
+.section-more .more-body .gentle-p{margin:0}
+.launch-more{margin:24px 0 4px}
+.launch-more .more-body .weeks{margin:0}
+.launch-more .more-body .launch-note{margin:0}
+.path p{flex:none}
+.path .more{margin:2px 0 6px}
+.path .btn{margin-top:auto}
+.phase2{grid-template-columns:1fr}
+.phase2 .more{margin:0 0 22px}
+.phase2-areas{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.phase2-areas{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.card svg.art{height:132px}.phase2-areas{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="wrap">
@@ -533,7 +581,7 @@ footer .icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#23
     <div class="hero-copy">
     <p class="welcome">Welcome to JA RA Initiative</p>
     <h1>Wake up to your <span class="gold">next step.</span></h1>
-    <p class="lede">JA RA is a youth development and employability social enterprise helping young people discover who they are, prepare for the world of work, and move with intention — from pre-teens finding their feet to professionals finding their direction.</p>
+    <p class="lede">A youth development and employability social enterprise helping young people discover who they are, prepare for work, and move with intention.</p>
     <div class="hero-ctas">
       <a class="btn btn-gold" href="https://forms.gle/4Y8ESQSwW5MyvbpK9" target="_blank" rel="noopener">Get Started — Register Free →</a>
       <a class="btn btn-outline" href="https://gentletouch-career-workspace.netlify.app" target="_blank" rel="noopener">Enter Gentletouch Workspace →</a>
@@ -586,12 +634,14 @@ footer .icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#23
     <p class="eyebrow">Who we are</p>
     <h2>We help young people take initiative — and own their growth.</h2>
     <p>Too many young people are stacking skills without direction, applying without strategy, or waiting for someone to hand them a map. JA RA exists to close that gap: self-awareness first, then practical capability, then intentional action.</p>
+    <details class="more section-more"><summary><span class="label-open">More about JA RA</span><span class="label-close">Show less</span><span class="more-icon" aria-hidden="true"></span></summary><div class="more-body">
     <p>Our name comes from the Yoruba <em>já ara</em> — waking up, shaking off sluggishness, becoming alert, and taking action. That is the journey every JA RA programme is built to start.</p>
     <ul class="checks">
       <li><span class="tick">✓</span> Career clarity before career moves — know yourself, then position yourself</li>
       <li><span class="tick">✓</span> Practical employability: CVs, interviews, workplace readiness, digital skills</li>
       <li><span class="tick">✓</span> Mentorship and community, so nobody has to climb alone</li>
     </ul>
+    </div></details>
     <a class="btn btn-teal" href="#pillars">Explore our programmes →</a>
   </div>
 </div></section>
@@ -638,11 +688,11 @@ footer .icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#23
   <div class="sec-head">
     <p class="eyebrow">Our programmes</p>
     <h2>Five pillars, <span class="accent">one climb</span></h2>
-    <p>Every JA RA programme sits on one of five steps — the same five steps in our logo. <strong>Career Launchpad and the SheMovesGlobal community are currently active</strong> — you can join both now. The other pillars launch with JA RA in February 2027.</p>
+    <p><strong>Career Launchpad and SheMovesGlobal are active now</strong> — the other pillars launch in February 2027. Tap “See details” on any pillar to expand it.</p>
   </div>
   <div class="cards">
     <article class="card">
-      <svg class="art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Original illustration for Life Lab: a sprout growing from an open book under the sun">
+      <svg class="art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original illustration for Life Lab: a sprout growing from an open book under the sun">
         <rect width="400" height="240" fill="#fafafa"/><circle cx="332" cy="46" r="27" fill="#f9bd21"/>
         <g fill="#1f7a7a" opacity=".25"><circle cx="56" cy="52" r="6"/><circle cx="120" cy="34" r="5"/><circle cx="252" cy="44" r="5"/></g>
         <path d="M200 196 C160 172 112 168 74 180 V104 C112 92 160 96 200 120 C240 96 288 92 326 104 V180 C288 168 240 172 200 196 Z" fill="#ffffff" stroke="#155050" stroke-width="6" stroke-linejoin="round"/>
@@ -654,6 +704,8 @@ footer .icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#23
       </svg>
       <div class="card-body"><div class="pill-row"><span class="pill">Discover</span><span class="status coming">Launching Feb 2027</span></div>
         <h3>JA RA Life Lab</h3>
+        <p class="pillar-summary">Self-discovery and life skills for pre-teens and teenagers, in Explore and Navigate tracks.</p>
+        <details class="pillar-more" name="pillars"><summary><span class="label-open">See details</span><span class="label-close">Show less</span><span class="more-icon" aria-hidden="true"></span></summary><div class="more-body">
         <p><em>Discover Yourself. Develop Your Potential.</em> A personal development and foundational skills programme helping pre-teens and teenagers understand themselves and navigate life, learning and future opportunities with confidence.</p>
         <div class="detail"><h4>Life Lab: Explore — pre-teens</h4>
           <p>Self-awareness, communication, creativity, critical thinking, problem-solving, learning to learn, digital literacy and AI awareness.</p></div>
@@ -662,10 +714,11 @@ footer .icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#23
         <div class="detail"><h4>Format</h4>
           <p>Proposed as a four-week August holiday programme, four sessions per week — physical or virtual depending on school partnerships. Plus free school outreach sessions, especially for final-year secondary students.</p></div>
         <div class="card-foot"><span class="who">Pre-teens &amp; teens</span><a href="#contact">Ask about Life Lab →</a></div>
+        </div></details>
       </div>
     </article>
     <article class="card">
-      <svg class="art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Original illustration for Career Launchpad: a figure climbing steps toward a flag and the sun">
+      <svg class="art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original illustration for Career Launchpad: a figure climbing steps toward a flag and the sun">
         <rect width="400" height="240" fill="#fafafa"/><circle cx="344" cy="44" r="28" fill="#f9bd21"/>
         <path d="M36 196 Q 150 120 262 92 T 344 76" fill="none" stroke="#d99e06" stroke-width="5" stroke-dasharray="2 13" stroke-linecap="round"/>
         <rect x="24" y="188" width="104" height="40" fill="#1f7a7a"/><rect x="118" y="150" width="104" height="40" fill="#1f7a7a"/>
@@ -676,16 +729,19 @@ footer .icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#23
       </svg>
       <div class="card-body"><div class="pill-row"><span class="pill">Prepare</span><span class="status active">Currently active</span></div>
         <h3>JA RA Career Launchpad</h3>
+        <p class="pillar-summary">World-of-work readiness for students, graduates and early-career professionals — free Phase I, then a 6-week accelerator.</p>
+        <details class="pillar-more" name="pillars"><summary><span class="label-open">See details</span><span class="label-close">Show less</span><span class="more-icon" aria-hidden="true"></span></summary><div class="more-body">
         <p><em>From Career Clarity to Career Action.</em> For students, graduates and early-career professionals — closing the last-mile gap between acquiring skills and being ready to secure and succeed in meaningful work.</p>
         <div class="detail"><h4>Phase I — free</h4>
           <p>Live pilot 11 Jan – 1 Feb 2027, then a free recorded, self-paced course on this website: four sessions to complete within two weeks.</p></div>
         <div class="detail"><h4>Phase II — ₦10,000 · 6 weeks</h4>
           <p>Career Development &amp; Employability Accelerator cohorts (Feb–Mar, Jun–Jul, Sep–Oct): CV &amp; LinkedIn, job search, interviews, AI tools, networking, portfolio and accountability.</p></div>
         <div class="card-foot"><span class="who">Phase I free · Phase II ₦10,000</span><a href="#launchpad">See both phases →</a></div>
+        </div></details>
       </div>
     </article>
     <article class="card">
-      <svg class="art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Original illustration for SheMovesGlobal: a young woman with a raised arm beside a globe">
+      <svg class="art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original illustration for SheMovesGlobal: a young woman with a raised arm beside a globe">
         <rect width="400" height="240" fill="#fafafa"/>
         <circle cx="256" cy="118" r="84" fill="#ffffff" stroke="#155050" stroke-width="6"/>
         <ellipse cx="256" cy="118" rx="38" ry="84" fill="none" stroke="#1f7a7a" stroke-width="5"/>
@@ -696,16 +752,19 @@ footer .icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#23
       </svg>
       <div class="card-body"><div class="pill-row"><span class="pill">Move</span><span class="status active">Currently active</span></div>
         <h3>SheMovesGlobal</h3>
+        <p class="pillar-summary">A supportive career and growth community for women 18+, with peer support and monthly employability sessions.</p>
+        <details class="pillar-more" name="pillars"><summary><span class="label-open">See details</span><span class="label-close">Show less</span><span class="more-icon" aria-hidden="true"></span></summary><div class="more-body">
         <p>The women’s career &amp; growth community of JA RA: a safe, supportive space to connect, learn, share opportunities, collaborate and keep moving — career conversations, monthly employability sessions, jobs, scholarships and mentorship.</p>
         <div class="detail"><h4>Who can join</h4>
           <p>Women aged 18+, willing to participate actively, contribute and support other members. New members are welcomed through one-to-one peer-support introductions, so nobody just joins a group and disappears.</p></div>
         <div class="detail"><h4>How to join</h4>
           <ol class="mini-steps"><li><a href="https://smg-ladies.lovable.app" target="_blank" rel="noopener">Complete the SheMovesGlobal registration form</a></li><li>Join the WhatsApp or Telegram community</li><li>Connect with your assigned peer</li><li>Join activities, discussions and learning</li></ol></div>
         <div class="card-foot"><span class="who">Women 18+ · Currently active</span><a href="https://smg-ladies.lovable.app" target="_blank" rel="noopener">Join SheMovesGlobal →</a></div>
+        </div></details>
       </div>
     </article>
     <article class="card">
-      <svg class="art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Original illustration for the Employability Series: a CV with a gold check beside a briefcase">
+      <svg class="art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original illustration for the Employability Series: a CV with a gold check beside a briefcase">
         <rect width="400" height="240" fill="#fafafa"/>
         <g transform="rotate(-5 150 120)"><rect x="76" y="30" width="148" height="186" rx="10" fill="#ffffff" stroke="#155050" stroke-width="6"/>
         <circle cx="112" cy="66" r="17" fill="#1f7a7a"/><rect x="140" y="54" width="58" height="10" rx="5" fill="#155050"/><rect x="140" y="72" width="42" height="9" rx="4" fill="#c9dcd8"/>
@@ -719,16 +778,19 @@ footer .icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#23
       </svg>
       <div class="card-body"><div class="pill-row"><span class="pill">Learn</span><span class="status coming">Launching Feb 2027</span></div>
         <h3>JA RA Employability Series</h3>
+        <p class="pillar-summary">Tasks → Impact: weekly episodes and workshops on communicating your value at work.</p>
+        <details class="pillar-more" name="pillars"><summary><span class="label-open">See details</span><span class="label-close">Show less</span><span class="more-icon" aria-hidden="true"></span></summary><div class="more-body">
         <p><em>Tasks → Impact — the Career Ownership Series.</em> Completing tasks matters; understanding and communicating the value of your work matters just as much.</p>
         <div class="detail"><h4>Signature weekly series</h4>
           <p>Weekly episodes across our social platforms unpack one topic at a time — turning responsibilities into evidence of impact, transferable skills, professional confidence, workplace communication, expectations, career portfolios and owning your growth — with guest practitioners from time to time.</p></div>
         <div class="detail"><h4>Beyond the series</h4>
           <p>Workshops, webinars and interactive learning sessions, including sessions for the SheMovesGlobal community. Follow along on <a href="https://web.facebook.com/Ghen2tletouchpen/" target="_blank" rel="noopener">Facebook</a> and <a href="https://www.linkedin.com/company/ja-ra-initiative" target="_blank" rel="noopener">LinkedIn</a>.</p></div>
         <div class="card-foot"><span class="who">Job seekers &amp; switchers</span><a href="#articles">Read the guides →</a></div>
+        </div></details>
       </div>
     </article>
     <article class="card">
-      <svg class="art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Original illustration for the Mentorship Network: a mentor and mentee connected in conversation">
+      <svg class="art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Original illustration for the Mentorship Network: a mentor and mentee connected in conversation">
         <rect width="400" height="240" fill="#fafafa"/>
         <path d="M118 74 Q200 22 282 74" fill="none" stroke="#d99e06" stroke-width="5" stroke-dasharray="2 13" stroke-linecap="round"/>
         <circle cx="200" cy="42" r="11" fill="#f9bd21"/><circle cx="146" cy="52" r="7" fill="#1f7a7a"/><circle cx="254" cy="52" r="7" fill="#a23432"/>
@@ -741,6 +803,8 @@ footer .icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#23
       </svg>
       <div class="card-body"><div class="pill-row"><span class="pill">Connect</span><span class="status coming">Launching Feb 2027</span></div>
         <h3>JA RA Mentorship Network</h3>
+        <p class="pillar-summary">Structured mentorship circles for teens, young women and Career Launchpad graduates.</p>
+        <details class="pillar-more" name="pillars"><summary><span class="label-open">See details</span><span class="label-close">Show less</span><span class="more-icon" aria-hidden="true"></span></summary><div class="more-body">
         <p><em>Learn From Others. Build Connections. Grow Together.</em> Structured mentorship and peer learning with alumni, career mentors, industry professionals, facilitators and volunteers.</p>
         <div class="detail"><h4>Our mentorship circles</h4>
           <ul class="mini-list">
@@ -749,13 +813,14 @@ footer .icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#23
             <li><b>Career Mentorship Cohort</b> — Launchpad graduates with industry professionals for guidance and practical support.</li>
           </ul></div>
         <div class="card-foot"><span class="who">All stages</span><a href="https://chat.whatsapp.com/H6lQyYDOVAP10UnI9mOgix?s=cl&p=a&iam=2" target="_blank" rel="noopener">Join mentorship list →</a></div>
+        </div></details>
       </div>
     </article>
     <article class="card card-cta">
       <div class="card-body">
         <span class="pill">Not sure?</span>
         <h3>Start with clarity, free.</h3>
-        <p>Answer 36 questions in the Gentletouch Career Workspace and get your profile, four suggested pathways and a 30-60-90 day plan — then chat with Gentletouch, our digital counsellor.</p>
+        <p class="pillar-summary">Answer 36 questions for your profile, four pathways and a 30-60-90 day plan.</p>
         <div class="card-foot"><a class="btn btn-gold btn-sm" href="https://gentletouch-career-workspace.netlify.app" target="_blank" rel="noopener">Enter the Workspace →</a></div>
       </div>
     </article>
@@ -769,6 +834,7 @@ footer .icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#23
       <p class="eyebrow">Currently active · Now registering · Free pilot</p>
       <h2>Career Launchpad Phase 1:<br>Career Clarity to Career Action</h2>
       <p class="launch-lede">Four weekly live sessions on Google Meet for fresh graduates, people who just acquired new skills, job seekers and young professionals. Up to 100 places.</p>
+      <details class="more launch-more"><summary><span class="label-open">See the four sessions</span><span class="label-close">Show less</span><span class="more-icon" aria-hidden="true"></span></summary><div class="more-body">
       <ol class="weeks">
         <li><b>Session 1</b><span>Self-discovery and career clarity</span></li>
         <li><b>Session 2</b><span>Skills assessment and identification of development gaps</span></li>
@@ -777,6 +843,7 @@ footer .icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#23
       </ol>
       <p class="launch-note">Includes the structured Career Clarity Diagnostic, guided reflection, group coaching, peer learning and follow-up accountability support. Session time (WAT) will be agreed with participants.</p>
       <p class="launch-note"><strong>After the pilot:</strong> following the live pilot ending February 2027, Phase I becomes a free recorded, self-paced course here on the JA RA website — four sessions and practical exercises, up to two weeks to complete at your own pace.</p>
+      </div></details>
       <div class="hero-ctas">
         <a class="btn btn-gold" href="https://forms.gle/4Y8ESQSwW5MyvbpK9" target="_blank" rel="noopener">Register Free →</a>
         <a class="btn btn-ghost" href="https://ja-ra-career-launchpad.netlify.app" target="_blank" rel="noopener">Launchpad page &amp; guides</a>
@@ -802,9 +869,9 @@ footer .icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#23
     <div>
       <p class="eyebrow">Phase II · 6-week paid cohort · ₦10,000</p>
       <h3>Career Development &amp; Employability Accelerator</h3>
-      <p>For those ready for a practical, structured push: guided learning, practical assignments and accountability support. Proposed cohorts run <strong>February–March, June–July and September–October</strong>. Complete Phase I first to build the shared foundation.</p>
-      <a class="btn btn-teal btn-sm" href="https://chat.whatsapp.com/H6lQyYDOVAP10UnI9mOgix?s=cl&p=a&iam=2" target="_blank" rel="noopener">Join the mentorship list for Phase II →</a>
-    </div>
+      <p>A practical, structured push with guided learning, assignments and accountability — cohorts <strong>February–March, June–July and September–October</strong>.</p>
+      <details class="more"><summary><span class="label-open">See what Phase II covers</span><span class="label-close">Show less</span><span class="more-icon" aria-hidden="true"></span></summary><div class="more-body">
+      <p>Complete Phase I first to build the shared foundation.</p>
     <ul class="phase2-areas">
       <li>Career positioning &amp; professional branding</li>
       <li>CV and LinkedIn development</li>
@@ -815,6 +882,9 @@ footer .icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#23
       <li>Career portfolio &amp; evidence of impact</li>
       <li>Accountability &amp; implementation support</li>
     </ul>
+      </div></details>
+      <a class="btn btn-teal btn-sm" href="https://chat.whatsapp.com/H6lQyYDOVAP10UnI9mOgix?s=cl&p=a&iam=2" target="_blank" rel="noopener">Join the mentorship list for Phase II →</a>
+    </div>
   </div>
 </div></section>
 
@@ -823,12 +893,14 @@ footer .icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#23
   <div>
     <p class="eyebrow">Digital counsellor</p>
     <h2 class="gentle-h">Meet Gentletouch, your career counsellor in the workspace.</h2>
-    <p class="gentle-p">Gentletouch is our founder's nickname — and now the name of JA RA's digital counsellor, built because young women kept reaching out with one clarity question after another. She counsels from <em>your</em> answers, not generic advice.</p>
+    <p class="gentle-p">Our founder's nickname — now JA RA's digital counsellor, built from real questions young women kept asking. She counsels from <em>your</em> answers, not generic advice.</p>
+    <details class="more section-more"><summary><span class="label-open">How it works</span><span class="label-close">Show less</span><span class="more-icon" aria-hidden="true"></span></summary><div class="more-body">
     <ol class="steps-list">
       <li><b>1</b><div><strong>Answer 36 questions</strong><span>Interests, strengths, skills, values, work style, constraints and aspirations — about 10 minutes.</span></div></li>
       <li><b>2</b><div><strong>Get your profile &amp; plan</strong><span>Your primary and secondary profile, four suggested pathways and a personalised 30-60-90 day action plan.</span></div></li>
       <li><b>3</b><div><strong>Chat with Gentletouch</strong><span>Ask your follow-up questions and get counsel grounded in your diagnostic and our founder's frameworks.</span></div></li>
     </ol>
+    </div></details>
     <a class="btn btn-teal" href="https://gentletouch-career-workspace.netlify.app" target="_blank" rel="noopener">Enter Gentletouch Career Workspace →</a>
   </div>
   <div class="chat-card" aria-label="Example questions Gentletouch helps with">
@@ -851,19 +923,22 @@ footer .icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#23
     <article class="path">
       <span class="path-tag free">Currently active · Free · Registering now</span>
       <h3>Career Launchpad Phase 1</h3>
-      <p>The 4-week pilot: clarity, skills, positioning and your roadmap. 11 Jan – 1 Feb 2027, live on Google Meet.</p>
+      <p>The free 4-week pilot: clarity, skills, positioning and your roadmap.</p>
+      <details class="more"><summary><span class="label-open">See details</span><span class="label-close">Show less</span><span class="more-icon" aria-hidden="true"></span></summary><div class="more-body"><p>11 January – 1 February 2027, live weekly on Google Meet, for fresh graduates, newly skilled people, job seekers and young professionals. Up to 100 places.</p></div></details>
       <a class="btn btn-gold" href="https://forms.gle/4Y8ESQSwW5MyvbpK9" target="_blank" rel="noopener">Register Free →</a>
     </article>
     <article class="path featured">
       <span class="path-tag">Phase II · 6 weeks · ₦10,000</span>
       <h3>Mentorship List</h3>
-      <p>The Career Development &amp; Employability Accelerator: CV &amp; LinkedIn, job search, interviews, AI tools, networking and portfolio — with accountability. Cohorts Feb–Mar, Jun–Jul and Sep–Oct. Join the WhatsApp mentorship list to be first to hear when registration opens.</p>
+      <p>The 6-week Accelerator for CV, interviews, AI tools and accountability.</p>
+      <details class="more"><summary><span class="label-open">See details</span><span class="label-close">Show less</span><span class="more-icon" aria-hidden="true"></span></summary><div class="more-body"><p>CV &amp; LinkedIn, job search, interviews, AI tools, networking and portfolio — with accountability support. Cohorts Feb–Mar, Jun–Jul and Sep–Oct. Join the WhatsApp mentorship list to be first to hear when registration opens.</p></div></details>
       <a class="btn btn-teal" href="https://chat.whatsapp.com/H6lQyYDOVAP10UnI9mOgix?s=cl&p=a&iam=2" target="_blank" rel="noopener">Join on WhatsApp →</a>
     </article>
     <article class="path">
       <span class="path-tag">1 hour · ₦3,000</span>
       <h3>1:1 with Latifat</h3>
-      <p>A private one-hour session with our founder. Weekdays 11am–12pm WAT; Saturday &amp; Sunday 3–4pm WAT. Book on WhatsApp or email.</p>
+      <p>A private one-hour session with our founder, Latifat.</p>
+      <details class="more"><summary><span class="label-open">See details</span><span class="label-close">Show less</span><span class="more-icon" aria-hidden="true"></span></summary><div class="more-body"><p>Weekdays 11am–12pm WAT; Saturday &amp; Sunday 3–4pm WAT. Book on WhatsApp or email info4jara@gmail.com.</p></div></details>
       <a class="btn btn-brick" href="https://wa.me/2349066450729?text=I%20want%20to%20book%20a%20one-on-one%20session%20with%20Latifat%20(%E2%82%A63%2C000%20for%201%20hour).%20My%20name%20is%20%E2%80%A6%20I%20would%20like%20to%20discuss%20%E2%80%A6" target="_blank" rel="noopener">Book on WhatsApp →</a>
     </article>
   </div>
@@ -901,8 +976,10 @@ footer .icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#23
     <p class="eyebrow">Meet the founder</p>
     <h2 class="gentle-h">Built by a career counsellor who kept seeing the same gap.</h2>
     <p class="gentle-p">Latifat Raimi is a Programme &amp; Workforce Development Specialist and Career Development Specialist with 3+ years across EdTech and nonprofit/social impact — currently with ExcelMindCyber, previously Programme Coordinator, Digital Instructor and Soft Skills Facilitator at MyDreamConnect Foundation in Lagos.</p>
+    <details class="more section-more"><summary><span class="label-open">More about Latifat</span><span class="label-close">Show less</span><span class="more-icon" aria-hidden="true"></span></summary><div class="more-body">
     <p class="gentle-p">She has led employability programmes reaching 200+ young people — including the AI for Remote Job Blueprint, two 30-Day Job Application Challenge cohorts and five Employability Skills Series for SheMovesGlobal — and counselled young people as one of 10 career counsellors at the Jobberman Lagos Career Fest. The pattern was always the same: no clarity, skills stacked without a path, and no map for the job market.</p>
     <p class="gentle-p">JA RA Initiative brings that work under one structured roof — so the next young person does not have to figure it out alone.</p>
+    </div></details>
     <div class="hero-ctas">
       <a class="btn btn-brick" href="https://wa.me/2349066450729?text=I%20want%20to%20book%20a%20one-on-one%20session%20with%20Latifat%20(%E2%82%A63%2C000%20for%201%20hour).%20My%20name%20is%20%E2%80%A6%20I%20would%20like%20to%20discuss%20%E2%80%A6" target="_blank" rel="noopener">Book a 1:1 — ₦3,000/hr →</a>
       <a class="btn btn-outline" href="mailto:info4jara@gmail.com">info4jara@gmail.com</a>
@@ -916,7 +993,8 @@ footer .icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#23
     <div>
       <p class="eyebrow">Partner &amp; support</p>
       <h2>Help a generation take the next step.</h2>
-      <p>JA RA launches in February 2027, and we are building with partners who care about youth employability: schools and universities, employers, communities, mentors and funders. Bring a cohort, host a session, mentor our participants, or support a programme — tell us where you fit.</p>
+      <p>Schools, employers, communities, mentors and funders — bring a cohort, host a session, mentor participants or support a programme.</p>
+      <details class="more section-more"><summary><span class="label-open">Ways to partner</span><span class="label-close">Show less</span><span class="more-icon" aria-hidden="true"></span></summary><div class="more-body"><p>JA RA launches in February 2027, and we are building with partners who care about youth employability: schools and universities, employers, communities, mentors and funders. Tell us where you fit.</p></div></details>
     </div>
     <div class="partner-ctas">
       <a class="btn btn-gold" href="mailto:info4jara@gmail.com?subject=Partnering%20with%20JA%20RA%20Initiative">Start a partnership →</a>

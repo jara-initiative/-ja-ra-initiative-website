@@ -1,2 +1,3 @@
-# -ja-ra-initiative-website
- JA RA Initiative website — Take Initiative, Own Your Growth
+# JA RA Initiative Website
+Youth development & employability social enterprise. Take Initiative, Own Your Growth.
+Static site: open index.html. Deploy: htmlhost.co (drop folder/ZIP, publish), GitHub Pages, or Netlify.
